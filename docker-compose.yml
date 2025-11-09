@@ -1,0 +1,20 @@
+services:
+  backup-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backup-utility
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount source directory (modify path to your local source folder)
+      - ./data/source:/data/source
+      # Mount backup directory (modify path to your local backup folder)
+      - ./data/backup:/data/backup
+    environment:
+      - SOURCE_PATH=/data/source
+      - BACKUP_PATH=/data/backup
+    restart: unless-stopped
+    # Health check disabled - simple HTTP server doesn't need complex health checks
+    # The container will restart automatically if the Java process fails
+

@@ -1,0 +1,41 @@
+# Docker ignore file
+# Ignore compiled classes
+src/**/*.class
+*.class
+
+# Ignore IDE files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore Git
+.git/
+.gitignore
+
+# Ignore documentation (optional, keep if you want)
+# *.md
+# !README.md
+
+# Ignore batch files (not needed in container)
+*.bat
+*.ps1
+
+# Ignore backup data (should be mounted as volumes)
+data/
+backup/
+
+# Ignore Maven (if not using)
+.mvn/
+mvnw
+mvnw.cmd
+
+# Ignore logs
+*.log
+

@@ -1,0 +1,29 @@
+# Alternative Dockerfile using Alpine Linux (smaller image size)
+# Use this if you want a smaller container image
+FROM eclipse-temurin:17-jdk-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install necessary tools (Alpine Linux uses apk)
+RUN apk add --no-cache bash
+
+# Create data directories for backup
+RUN mkdir -p /data/source /data/backup
+
+# Copy source files
+COPY src/ ./src/
+
+# Compile Java application
+RUN javac -encoding UTF-8 -cp src src/SimpleServer.java
+
+# Expose port
+EXPOSE 8080
+
+# Set environment variables for backup paths (Linux paths in container)
+ENV SOURCE_PATH=/data/source
+ENV BACKUP_PATH=/data/backup
+
+# Run the application
+CMD ["java", "-cp", "src", "SimpleServer"]
+
